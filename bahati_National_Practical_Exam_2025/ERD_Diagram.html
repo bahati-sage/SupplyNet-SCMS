@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCMS - Entity Relationship Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f1f5f9; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+  h1 { color: #1e293b; margin-bottom: 8px; font-size: 28px; }
+  h2 { color: #64748b; margin-bottom: 32px; font-weight: 400; font-size: 16px; }
+  .erd-container { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; max-width: 1000px; }
+  .entity { background: white; border: 2px solid #3b82f6; border-radius: 12px; padding: 20px 24px; min-width: 280px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+  .entity-title { background: #3b82f6; color: white; margin: -20px -24px 12px; padding: 10px 24px; border-radius: 10px 10px 0 0; font-size: 18px; font-weight: 600; }
+  .entity.user .entity-title { background: #8b5cf6; }
+  .entity.user { border-color: #8b5cf6; }
+  .entity.supplier .entity-title { background: #3b82f6; }
+  .entity.supplier { border-color: #3b82f6; }
+  .entity.shipment .entity-title { background: #f59e0b; }
+  .entity.shipment { border-color: #f59e0b; }
+  .entity.delivery .entity-title { background: #10b981; }
+  .entity.delivery { border-color: #10b981; }
+  .field { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+  .field:last-child { border-bottom: none; }
+  .field .name { color: #334155; font-weight: 500; }
+  .field .type { color: #94a3b8; font-size: 12px; }
+  .pk { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .fk { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .relationship { display: flex; align-items: center; gap: 16px; padding: 16px 0; }
+  .relationship-line { display: flex; flex-direction: column; align-items: center; }
+  .line { width: 2px; height: 40px; background: #94a3b8; position: relative; }
+  .line::before, .line::after { content: ''; position: absolute; }
+  .cardinality { display: flex; justify-content: space-between; width: 100%; max-width: 280px; padding: 0 8px; }
+  .card { color: #64748b; font-size: 13px; font-weight: 600; }
+  .crow { font-size: 20px; color: #64748b; }
+  .entities { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+  .connector { display: flex; flex-direction: column; align-items: center; padding: 8px 0; }
+  .connector svg { width: 200px; height: 40px; }
+  .legend { margin-top: 40px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #475569; }
+  .legend-box { width: 14px; height: 14px; border-radius: 4px; }
+  .note { margin-top: 24px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 24px; max-width: 600px; }
+  .note h3 { color: #1e293b; font-size: 14px; margin-bottom: 8px; }
+  .note ul { list-style: none; font-size: 13px; color: #475569; }
+  .note ul li::before { content: "• "; color: #3b82f6; }
+  .note ul li { padding: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Supply Chain Management System</h1>
+<h2>Entity Relationship Diagram (ERD) - Normalized Database Design</h2>
+
+<div class="erd-container">
+  <div class="entity supplier">
+    <div class="entity-title">Supplier</div>
+    <div class="field"><span class="name"><span class="pk">PK</span> _id (ObjectId)</span><span class="type">ObjectId, Auto</span></div>
+    <div class="field"><span class="name">supplierCode (Unique)</span><span class="type">String</span></div>
+    <div class="field"><span class="name">supplierName</span><span class="type">String</span></div>
+    <div class="field"><span class="name">telephone</span><span class="type">String</span></div>
+    <div class="field"><span class="name">address</span><span class="type">String</span></div>
+    <div class="field"><span class="name">email (Unique)</span><span class="type">String</span></div>
+  </div>
+
+  <div class="connector">
+    <svg viewBox="0 0 200 40">
+      <line x1="0" y1="20" x2="200" y2="20" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="0,12 0,28 -12,20" fill="#94a3b8"/>
+      <text x="100" y="14" text-anchor="middle" font-size="12" fill="#64748b" font-weight="bold">one</text>
+      <text x="195" y="36" text-anchor="end" font-size="12" fill="#64748b" font-weight="bold">many</text>
+    </svg>
+  </div>
+
+  <div class="entity shipment">
+    <div class="entity-title">Shipment</div>
+    <div class="field"><span class="name"><span class="pk">PK</span> _id (ObjectId)</span><span class="type">ObjectId, Auto</span></div>
+    <div class="field"><span class="name">shipmentNumber (Unique)</span><span class="type">String</span></div>
+    <div class="field"><span class="name"><span class="fk">FK</span> supplier (ref: Supplier._id)</span><span class="type">ObjectId</span></div>
+    <div class="field"><span class="name">shipmentDate</span><span class="type">Date</span></div>
+    <div class="field"><span class="name">shipmentStatus</span><span class="type">String (enum)</span></div>
+    <div class="field"><span class="name">destination</span><span class="type">String</span></div>
+  </div>
+
+  <div class="connector">
+    <svg viewBox="0 0 200 40">
+      <line x1="0" y1="20" x2="200" y2="20" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="0,12 0,28 -12,20" fill="#94a3b8"/>
+      <text x="100" y="14" text-anchor="middle" font-size="12" fill="#64748b" font-weight="bold">one</text>
+      <text x="195" y="36" text-anchor="end" font-size="12" fill="#64748b" font-weight="bold">many</text>
+    </svg>
+  </div>
+
+  <div class="entity delivery">
+    <div class="entity-title">Delivery</div>
+    <div class="field"><span class="name"><span class="pk">PK</span> _id (ObjectId)</span><span class="type">ObjectId, Auto</span></div>
+    <div class="field"><span class="name">deliveryCode (Unique)</span><span class="type">String</span></div>
+    <div class="field"><span class="name"><span class="fk">FK</span> shipment (ref: Shipment._id)</span><span class="type">ObjectId</span></div>
+    <div class="field"><span class="name">deliveryDate</span><span class="type">Date</span></div>
+    <div class="field"><span class="name">quantityDelivered</span><span class="type">Number</span></div>
+    <div class="field"><span class="name">deliveryStatus</span><span class="type">String (enum)</span></div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-box" style="background:#fef3c7;border:1px solid #f59e0b;"></div> Primary Key (PK)</div>
+  <div class="legend-item"><div class="legend-box" style="background:#dbeafe;border:1px solid #3b82f6;"></div> Foreign Key (FK)</div>
+  <div class="legend-item"><div class="legend-box" style="background:#3b82f6;"></div> 1 (One)</div>
+  <div class="legend-item"><div class="legend-box" style="background:#f59e0b;"></div> ∞ (Many)</div>
+</div>
+
+<div class="note">
+  <h3>Relationships &amp; Normalization</h3>
+  <ul>
+    <li>One <strong>Supplier</strong> has many <strong>Shipments</strong> (1:N) — supplier field in Shipment references Supplier._id</li>
+    <li>One <strong>Shipment</strong> has many <strong>Deliveries</strong> (1:N) — shipment field in Delivery references Shipment._id</li>
+    <li>Each Shipment belongs to exactly one Supplier</li>
+    <li>Each Delivery belongs to exactly one Shipment</li>
+    <li>All collections are in 3NF — no transitive dependencies, no redundant data</li>
+    <li>ObjectId references ensure referential integrity and normalized design</li>
+  </ul>
+</div>
+</body>
+</html>
